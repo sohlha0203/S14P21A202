@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, useCallback } from 'react';
 import styled from '@emotion/styled';
-import { keyframes } from '@emotion/react';
+import { keyframes, css } from '@emotion/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { HeaderMain } from '@/widgets/header';
 import { BottomNav } from '@/widgets/bottom-nav';
@@ -43,7 +43,7 @@ const PullIndicator = styled.div<{ pullY: number; refreshing: boolean }>`
 
   svg {
     opacity: ${({ pullY }) => Math.min(pullY / 70, 1)};
-    animation: ${({ refreshing }) => (refreshing ? `${spin} 0.8s linear infinite` : 'none')};
+    ${({ refreshing }) => refreshing && css`animation: ${spin} 0.8s linear infinite;`}
   }
 `;
 
@@ -56,7 +56,7 @@ export function HomePage() {
     await queryClient.invalidateQueries({ queryKey: ['products'] });
   }, [queryClient]);
 
-  const { scrollRef, pullY, refreshing, onTouchStart, onTouchMove, onTouchEnd } =
+  const { scrollRef, pullY, refreshing } =
     usePullToRefresh(handleRefresh);
 
   return (
@@ -64,9 +64,6 @@ export function HomePage() {
       <HeaderMain onSearchChange={setSearchQuery} />
       <ContentArea
         ref={scrollRef as React.RefObject<HTMLElement>}
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
       >
         <PullIndicator pullY={pullY} refreshing={refreshing}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
