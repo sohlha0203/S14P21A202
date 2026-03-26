@@ -83,3 +83,6 @@ N:\Ssadagu-Frontend\apps\native\android\app\build\outputs\apk\debug\app-debug.ap
 
 
 .\gradlew.bat app:assembleDebug
+
+
+& "C:\Program Files\Git\bin\bash.exe" -c "cd N:/Ssadagu-Frontend/apps/native && npm run android"
