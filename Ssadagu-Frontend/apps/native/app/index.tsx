@@ -6,6 +6,10 @@ import * as LocalAuthentication from 'expo-local-authentication';
 import * as SecureStore from 'expo-secure-store';
 import * as Crypto from 'expo-crypto';
 import * as ImagePicker from 'expo-image-picker';
+import * as SplashScreen from 'expo-splash-screen';
+
+// WebView 로드 완료 전까지 스플래시 유지
+SplashScreen.preventAutoHideAsync();
 
 // 배포 URL
 const NEXTJS_URL = 'https://j14a202.p.ssafy.io';
@@ -197,6 +201,10 @@ export default function AppScreen() {
     setCanGoBack(navState.canGoBack);
   };
 
+  const onWebViewLoad = () => {
+    SplashScreen.hideAsync();
+  };
+
   if (Platform.OS === 'web') {
     return (
       <View style={styles.container}>
@@ -217,6 +225,7 @@ export default function AppScreen() {
         style={styles.webview}
         onMessage={onMessage}
         onNavigationStateChange={onNavigationStateChange}
+        onLoadEnd={onWebViewLoad}
         javaScriptEnabled={true}
         domStorageEnabled={true}
         allowFileAccess={true}
@@ -243,6 +252,6 @@ export default function AppScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
-  webview: { flex: 1 },
+  container: { flex: 1, backgroundColor: '#F5F9FF' },
+  webview: { flex: 1, backgroundColor: '#F5F9FF' },
 });
