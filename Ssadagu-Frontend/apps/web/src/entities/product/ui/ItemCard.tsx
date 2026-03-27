@@ -188,6 +188,8 @@ const Title = styled.p<{ $isSold?: boolean }>`
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
   line-height: 1.4;
 `;
 

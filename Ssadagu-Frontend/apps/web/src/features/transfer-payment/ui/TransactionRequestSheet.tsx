@@ -309,6 +309,10 @@ const ProductTitle = styled.div`
   font-family: ${typography.fontFamily};
   font-size: ${typography.size.sm};
   color: ${colors.textPrimary};
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: break-all;
 `;
 
 const ProductPrice = styled.div`

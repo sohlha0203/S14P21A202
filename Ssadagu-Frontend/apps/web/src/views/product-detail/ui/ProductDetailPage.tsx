@@ -53,6 +53,12 @@ const ProductTitle = styled.h1`
   font-weight: ${typography.weight.semibold};
   color: ${colors.textPrimary};
   line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
 `;
 
 const ProductDescription = styled.p`
@@ -60,7 +66,8 @@ const ProductDescription = styled.p`
   font-size: ${typography.size.base};
   color: ${colors.textSecondary};
   line-height: 1.7;
-  word-break: keep-all;
+  word-break: break-all;
+  overflow-wrap: break-word;
   white-space: pre-line;
 `;
 

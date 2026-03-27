@@ -82,6 +82,10 @@ const TransactionBubble = ({
                 fontWeight: 700,
                 color: isMyMessage ? "white" : colors.textPrimary,
                 marginTop: "2px",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+                wordBreak: "break-all",
               }}
             >
               {contentData.productTitle}
